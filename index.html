@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Weather App</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="effects"></div>
+    <div class="app">
+      <h1>Weather App</h1>
+
+      <div id="welcome">
+        <div class="hero-icons">
+          <span class="hero-sun">☀️</span>
+          <span class="hero-cloud">☁️</span>
+        </div>
+        <p id="greeting" class="greeting"></p>
+        <p id="date" class="date"></p>
+        <p class="tagline">
+          Search any city for live weather and a 7-day forecast
+        </p>
+        <div class="quick-cities">
+          <button class="chip">New York</button>
+          <button class="chip">London</button>
+          <button class="chip">Tokyo</button>
+          <button class="chip">Dubai</button>
+          <button class="chip">Sydney</button>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <input id="city" placeholder="Enter City Name" />
+        <button id="search">Search</button>
+      </div>
+      <div id="result"></div>
+      <div id="forecast"></div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

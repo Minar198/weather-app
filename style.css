@@ -1,0 +1,447 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", sans-serif;
+  min-height: 100vh;
+  padding: 40px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(-45deg, #4facfe, #00f2fe, #6a11cb, #2575fc);
+  background-size: 400% 400%;
+  animation: gradientMove 12s ease infinite;
+}
+
+/* Background colors for each kind of weather */
+body.sunny {
+  background-image: linear-gradient(-45deg, #f7b733, #fc4a1a, #ffb347, #f7971e);
+}
+body.cloudy {
+  background-image: linear-gradient(-45deg, #606c88, #3f4c6b, #757f9a, #8e9eab);
+}
+body.rainy {
+  background-image: linear-gradient(-45deg, #314755, #26a0da, #2c3e50, #4b6cb7);
+}
+body.snowy {
+  background-image: linear-gradient(-45deg, #5b86e5, #83a4d4, #36d1dc, #4b79a1);
+}
+body.stormy {
+  background-image: linear-gradient(-45deg, #0f2027, #203a43, #2c5364, #232526);
+}
+
+/* The layer that holds rain, snow, sun and clouds, behind the card */
+#effects {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.app {
+  position: relative;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 40px 30px;
+  width: 90%;
+  max-width: 420px;
+  text-align: center;
+  color: white;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  animation: slideUp 0.8s ease;
+}
+
+h1 {
+  margin-bottom: 24px;
+}
+
+.search-box {
+  display: flex;
+  gap: 10px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  outline: none;
+  transition: box-shadow 0.3s;
+}
+
+input:focus {
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.6);
+}
+
+button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 30px;
+  background: white;
+  color: #2575fc;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+#result {
+  margin-top: 30px;
+}
+
+.weather-card {
+  animation: fadeIn 0.6s ease;
+}
+
+.weather-card h2 {
+  font-size: 24px;
+}
+
+.big-icon {
+  font-size: 70px;
+  margin-top: 10px;
+  animation: float 3s ease-in-out infinite;
+}
+
+.temp {
+  font-size: 64px;
+  font-weight: bold;
+}
+
+.condition {
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+
+.wind {
+  font-size: 18px;
+  opacity: 0.9;
+}
+
+.error {
+  animation: shake 0.4s;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  margin: 0 auto;
+  animation: spin 1s linear infinite;
+}
+
+/* ---------- 7-day forecast ---------- */
+
+#forecast {
+  margin-top: 24px;
+}
+
+#forecast h3 {
+  text-align: left;
+  font-size: 16px;
+  margin-bottom: 10px;
+  opacity: 0.9;
+}
+
+.day {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  margin-bottom: 8px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  opacity: 0;
+  animation: slideIn 0.5s ease forwards;
+  transition: background 0.2s;
+}
+
+.day:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.day-name {
+  width: 60px;
+  text-align: left;
+  font-weight: bold;
+}
+
+.day-icon {
+  font-size: 24px;
+}
+
+.day-temps {
+  width: 90px;
+  text-align: right;
+}
+
+.low {
+  opacity: 0.7;
+}
+
+/* ---------- Weather effects ---------- */
+
+.drop {
+  position: absolute;
+  top: -30px;
+  width: 2px;
+  height: 25px;
+  background: linear-gradient(transparent, rgba(255, 255, 255, 0.8));
+  animation: rainFall linear infinite;
+}
+
+.flake {
+  position: absolute;
+  top: -30px;
+  color: white;
+  animation: snowFall linear infinite;
+}
+
+.sun {
+  position: absolute;
+  top: 40px;
+  right: 60px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff7b0, #ffd200);
+  animation: glow 3s ease-in-out infinite alternate;
+}
+
+.cloud {
+  position: absolute;
+  left: -200px;
+  font-size: 100px;
+  opacity: 0.8;
+  animation: drift linear infinite;
+}
+
+.flash {
+  position: absolute;
+  inset: 0;
+  background: white;
+  opacity: 0;
+  animation: lightning 6s infinite;
+}
+
+/* ---------- Home screen ---------- */
+
+#welcome {
+  margin-bottom: 24px;
+  animation: fadeIn 0.8s ease;
+}
+
+.hero-icons {
+  position: relative;
+  height: 110px;
+}
+
+.hero-sun {
+  display: inline-block;
+  font-size: 80px;
+  animation: spin 20s linear infinite;
+}
+
+.hero-cloud {
+  position: absolute;
+  top: 45px;
+  left: 50%;
+  font-size: 60px;
+  animation: float 3s ease-in-out infinite;
+}
+
+.greeting {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.date {
+  opacity: 0.8;
+  margin-top: 4px;
+}
+
+.tagline {
+  margin: 16px 0;
+  font-size: 15px;
+  opacity: 0.9;
+}
+
+.quick-cities {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.chip {
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: normal;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.chip:hover {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* Floating weather icons in the background of the home screen */
+.deco {
+  position: absolute;
+  opacity: 0.5;
+  animation: bob ease-in-out infinite alternate;
+}
+
+/* ---------- Animations ---------- */
+
+@keyframes bob {
+  from {
+    transform: translateY(0) rotate(-8deg);
+  }
+  to {
+    transform: translateY(-30px) rotate(8deg);
+  }
+}
+
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-8px);
+  }
+  75% {
+    transform: translateX(8px);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes rainFall {
+  to {
+    transform: translateY(110vh);
+  }
+}
+
+@keyframes snowFall {
+  0% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(30px, 55vh);
+  }
+  100% {
+    transform: translate(-10px, 110vh);
+  }
+}
+
+@keyframes glow {
+  from {
+    transform: scale(1);
+    box-shadow: 0 0 40px 10px rgba(255, 210, 0, 0.5);
+  }
+  to {
+    transform: scale(1.08);
+    box-shadow: 0 0 90px 30px rgba(255, 210, 0, 0.8);
+  }
+}
+
+@keyframes drift {
+  to {
+    transform: translateX(calc(100vw + 400px));
+  }
+}
+
+@keyframes lightning {
+  0%,
+  89%,
+  93%,
+  100% {
+    opacity: 0;
+  }
+  90%,
+  92% {
+    opacity: 0.8;
+  }
+  91% {
+    opacity: 0.1;
+  }
+}
